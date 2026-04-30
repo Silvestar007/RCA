@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#E2001A">
+<title>ADY · RCA Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ══ TOKENS ══ */
+:root{
+  --r:#E2001A;--dr:#B50015;--lr:#FFF0F1;--mr:#FFD0D5;
+  --dk:#111827;--gy:#6B7280;--bg:#F3F4F6;--bd:#E5E7EB;
+  --wh:#ffffff;--gn:#16a34a;--bl:#0369a1;--yw:#d97706;
+  --fn:'DM Sans',system-ui,sans-serif;--mo:'DM Mono',monospace;
+  --sh:0 1px 3px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.06);
+  --sh2:0 2px 8px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.08);
+  --rad:12px;--radS:8px;--radXS:6px;--hh:56px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--fn);background:var(--bg);color:var(--dk);min-height:100vh;
+     min-height:-webkit-fill-available;-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.5}
+
+/* ── HEADER ── */
+.hdr{background:var(--wh);border-bottom:3px solid var(--r);padding:0 16px;
+     display:flex;align-items:center;justify-content:space-between;
+     height:var(--hh);position:sticky;top:0;z-index:200;box-shadow:var(--sh)}
+.hl{display:flex;align-items:center;gap:10px}
+.hbk{background:none;border:1.5px solid var(--bd);color:var(--gy);border-radius:var(--radXS);
+     padding:7px 13px;cursor:pointer;font-size:13px;font-family:var(--fn);font-weight:600;
+     display:flex;align-items:center;gap:4px;transition:all .15s}
+.hbk:active{background:var(--lr);border-color:var(--r);color:var(--r)}
+.hti{font-size:14px;font-weight:800;line-height:1.2;letter-spacing:-.015em}
+.hsu{font-size:11px;color:var(--gy);font-weight:500;margin-top:1px}
+.logo img{height:27px;object-fit:contain}
+.lgfb{font-size:14px;font-weight:900;color:var(--r);display:none}
+
+/* ── PAGE ── */
+.pg{padding:16px;max-width:640px;margin:0 auto;padding-bottom:48px}
+
+/* ── BUTTONS ── */
+.btn{border:none;border-radius:var(--radS);padding:13px 20px;cursor:pointer;
+     font-size:14px;font-weight:700;font-family:var(--fn);
+     display:inline-flex;align-items:center;justify-content:center;gap:7px;
+     transition:all .15s;letter-spacing:-.01em;line-height:1;touch-action:manipulation}
+.btn:active:not(:disabled){transform:scale(.96);opacity:.9}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.br{background:var(--r);color:var(--wh)}.br:active:not(:disabled){background:var(--dr)}
+.bo{background:var(--wh);color:var(--gy);border:1.5px solid var(--bd)}
+.bo:active:not(:disabled){border-color:var(--r);color:var(--r)}
+.bg{background:var(--gn);color:var(--wh)}.bg:active:not(:disabled){background:#15803d}
+.bex{background:var(--wh);color:var(--r);border:1.5px solid var(--r)}
+.bdl{background:var(--wh);color:#dc2626;border:1.5px solid #dc2626}
+
+/* ── CARDS ── */
+.cd{background:var(--wh);border-radius:var(--rad);border:1.5px solid var(--bd);
+    overflow:hidden;margin-top:14px;box-shadow:var(--sh)}
+.cdh{background:var(--bg);border-bottom:1.5px solid var(--bd);padding:10px 16px;
+     font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;
+     color:var(--gy);display:flex;justify-content:space-between;align-items:center}
+.cdb{padding:16px;display:flex;flex-direction:column;gap:13px}
+
+/* ── FORMS ── */
+.fl label{font-size:12px;font-weight:700;display:block;margin-bottom:5px;letter-spacing:.02em}
+.hi{font-size:11px;color:var(--gy);margin-bottom:6px;line-height:1.4}
+.fe{color:#dc2626;font-size:12px;margin-top:4px;font-weight:600}
+.inp,.sel,.ta{width:100%;border:1.5px solid var(--bd);border-radius:var(--radS);
+  padding:11px 13px;font-size:15px;font-family:var(--fn);outline:none;
+  color:var(--dk);background:var(--wh);transition:border-color .15s;
+  -webkit-appearance:none;appearance:none}
+.inp:focus,.sel:focus,.ta:focus{border-color:var(--r);box-shadow:0 0 0 3px rgba(226,0,26,.1)}
+.inp.er,.sel.er,.ta.er{border-color:#dc2626}
+.ta{resize:vertical;min-height:90px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ── BADGES ── */
+.bdg{display:inline-block;border-radius:4px;padding:3px 10px;font-size:11px;font-weight:800}
+.bdr{background:#fef3c7;color:var(--yw)}.bco{background:#dcfce7;color:var(--gn)}
+
+/* ── FISHBONE TABS ── */
+.fbt{padding:7px 13px;border-radius:20px;border:1.5px solid var(--bd);font-size:12px;
+     font-weight:700;cursor:pointer;background:var(--wh);color:var(--gy);
+     display:inline-block;margin:2px;font-family:var(--fn);transition:all .15s}
+.fbt.ac{background:var(--r);border-color:var(--r);color:var(--wh)}
+.fbt:active{transform:scale(.94)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:22px;margin-bottom:8px}
+.chip{background:var(--lr);color:var(--r);border:1px solid var(--mr);border-radius:20px;
+      padding:5px 11px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px}
+.xb{cursor:pointer;font-weight:900;opacity:.5;font-size:14px;line-height:1}
+.fir{display:flex;gap:8px}.fir .inp{flex:1}
+
+/* ── WHY STEPS ── */
+.sdots{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.wd{width:30px;height:30px;border-radius:50%;background:var(--bd);display:flex;
+    align-items:center;justify-content:center;font-size:11px;font-weight:800;
+    color:var(--gy);flex-shrink:0;font-family:var(--mo);transition:all .25s}
+.wd.dn{background:var(--dr);color:var(--wh)}
+.wd.ac{background:var(--r);color:var(--wh);box-shadow:0 0 0 4px rgba(226,0,26,.2)}
+
+/* ── WHY CARD ── */
+.wcard{background:linear-gradient(135deg,#fff6f7 0%,#fff 60%);
+       border:2px solid var(--r);border-radius:14px;padding:20px;margin-top:12px;
+       box-shadow:0 4px 20px rgba(226,0,26,.1)}
+.wq{font-size:28px;font-weight:900;color:var(--r);margin-bottom:10px;letter-spacing:-.03em}
+.bta{min-height:110px;font-size:15px}
+.wnav{display:flex;gap:8px;margin-top:12px}
+.wnav .btn{flex:1}
+
+/* ── WHY CHAIN ── */
+.wi{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}
+.wn{width:28px;height:28px;border-radius:50%;background:var(--r);color:var(--wh);
+    display:flex;align-items:center;justify-content:center;font-weight:800;
+    font-size:12px;flex-shrink:0;margin-top:1px;font-family:var(--mo)}
+.wt{background:var(--wh);border:1.5px solid var(--bd);border-radius:var(--radS);
+    padding:9px 12px;flex:1;font-size:13px;line-height:1.45}
+
+/* ── BANNERS ── */
+.ctx{background:var(--lr);border:1.5px solid var(--mr);border-radius:var(--rad);padding:12px 15px;margin-bottom:12px}
+.ctxl{font-size:10px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}
+.ctxt{font-size:14px;font-weight:500;line-height:1.45}
+.ctx2{background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:var(--rad);padding:11px 15px;margin-bottom:12px}
+.ctx2l{font-size:10px;font-weight:800;color:var(--bl);text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}
+
+/* ── HFACS ── */
+.hfacs-wrap{display:flex;flex-direction:column;gap:8px}
+.hfacs-level{border-radius:var(--radS);border:1.5px solid var(--bd);overflow:hidden}
+.hfacs-lvl-hdr{padding:11px 14px;display:flex;align-items:center;gap:9px;cursor:pointer;
+                transition:filter .15s;user-select:none}
+.hfacs-lvl-hdr:active{filter:brightness(.93)}
+.hlvl-badge{display:inline-flex;align-items:center;justify-content:center;
+            width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:900;
+            font-family:var(--mo);flex-shrink:0}
+.hlvl-title{font-size:13px;font-weight:800}
+.hlvl-sub{font-size:11px;opacity:.65;font-weight:500;margin-top:1px}
+.hfacs-cats{padding:0 10px 10px}
+.hfacs-cat{padding:10px 12px;border-radius:var(--radXS);margin-top:6px;cursor:pointer;
+           border:1.5px solid transparent;transition:all .15s;user-select:none}
+.hfacs-cat:active{transform:scale(.98)}
+.hfacs-cat.sel{background:var(--r);color:var(--wh);border-color:var(--r)}
+.hfacs-cat:not(.sel):active{background:var(--lr);border-color:var(--r)}
+.hcat-group{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.55px;
+            opacity:.55;margin-bottom:2px}
+.hcat-name{font-size:13px;font-weight:700}
+.hcat-desc{font-size:11px;opacity:.68;margin-top:3px;line-height:1.4;font-weight:400}
+.hsel-box{background:linear-gradient(135deg,#fef2f2,#fff6f7);
+          border:2px solid var(--r);border-radius:var(--radS);padding:13px 15px;margin-bottom:2px}
+.hsel-lbl{font-size:10px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+.hsel-name{font-size:14px;font-weight:800}
+.hsel-meta{font-size:12px;color:var(--gy);margin-top:2px}
+/* Level colour sets */
+.lvl1{background:#fef2f2;border-color:#fecaca}
+.lvl1 .hfacs-lvl-hdr{background:#fee2e2}.lvl1 .hlvl-badge{background:#dc2626;color:#fff}
+.lvl1 .hlvl-title{color:#991b1b}
+.lvl2{background:#fff7ed;border-color:#fed7aa}
+.lvl2 .hfacs-lvl-hdr{background:#ffedd5}.lvl2 .hlvl-badge{background:#ea580c;color:#fff}
+.lvl2 .hlvl-title{color:#9a3412}
+.lvl3{background:#fefce8;border-color:#fde68a}
+.lvl3 .hfacs-lvl-hdr{background:#fef9c3}.lvl3 .hlvl-badge{background:#ca8a04;color:#fff}
+.lvl3 .hlvl-title{color:#92400e}
+.lvl4{background:#f0fdf4;border-color:#bbf7d0}
+.lvl4 .hfacs-lvl-hdr{background:#dcfce7}.lvl4 .hlvl-badge{background:#16a34a;color:#fff}
+.lvl4 .hlvl-title{color:#14532d}
+
+/* ── RESULT BOXES ── */
+.rcbx{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:var(--radS);
+      padding:13px;font-size:14px;line-height:1.5}
+.pabx{background:#f0fdf4;border:1.5px solid #86efac;border-radius:var(--radS);
+      padding:13px;font-size:14px;line-height:1.5}
+.hfbx{background:#fef2f2;border:1.5px solid var(--mr);border-radius:var(--radS);
+      padding:13px;font-size:14px;line-height:1.5}
+
+/* ── NAV ── */
+.nav2{display:flex;justify-content:space-between;margin-top:16px;gap:10px}
+.navr{display:flex;justify-content:flex-end;margin-top:16px}
+
+/* ── RECORD LIST ── */
+.rc{background:var(--wh);border-radius:var(--rad);padding:15px 16px;border:1.5px solid var(--bd);
+    cursor:pointer;margin-bottom:10px;box-shadow:var(--sh);transition:all .15s}
+.rc:active{transform:scale(.99);box-shadow:0 4px 16px rgba(226,0,26,.12);border-color:var(--r)}
+.rmeta{display:flex;gap:10px;font-size:12px;color:var(--gy);flex-wrap:wrap;margin-top:8px;font-weight:500}
+
+/* ── DETAIL ROWS ── */
+.irow{display:flex;gap:10px;border-bottom:1px solid var(--bg);padding-bottom:9px;align-items:flex-start}
+.irow:last-child{border-bottom:none;padding-bottom:0}
+.ilbl{font-size:12px;font-weight:700;color:var(--gy);min-width:110px}
+.ival{font-size:14px;line-height:1.5;flex:1}
+.iblk{padding-bottom:9px;border-bottom:1px solid var(--bg)}
+.iblk:last-child{border-bottom:none;padding-bottom:0}
+.iblk .ilbl{display:block;margin-bottom:3px}
+
+/* ── CAUSE CHECKBOX LIST ── */
+.cco{display:flex;align-items:flex-start;gap:11px;padding:12px 16px;
+     border-bottom:1px solid var(--bg);cursor:pointer;transition:background .12s}
+.cco:last-child{border-bottom:none}.cco:active{background:var(--lr)}
+.cco input[type=checkbox]{margin-top:2px;width:18px;height:18px;
+     accent-color:var(--r);flex-shrink:0;cursor:pointer}
+.ctag{background:var(--lr);color:var(--r);border-radius:3px;
+      padding:2px 7px;font-size:11px;font-weight:800;margin-right:6px}
+
+/* ── MISC ── */
+.empty{background:var(--wh);border-radius:14px;padding:48px 24px;
+       text-align:center;border:1.5px dashed var(--bd);box-shadow:var(--sh)}
+.prog-bar{height:3px;background:var(--bd);border-radius:2px;margin:4px 0 14px;overflow:hidden}
+.prog-fill{height:100%;background:var(--r);border-radius:2px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+.stop-tip{background:#f0fdf4;border:1.5px solid #86efac;border-radius:var(--radS);
+          padding:10px 13px;font-size:12px;color:#15803d;font-weight:600;
+          display:flex;align-items:center;gap:7px;margin-top:10px}
+/* ── FISH DIAGRAM CONTAINER ── */
+.fish-wrap{border:1.5px solid var(--bd);border-radius:var(--rad);overflow:hidden;
+           background:#F7F9FC}
+
+/* ── RESPONSIVE ── */
+@media(max-width:480px){
+  .g2{grid-template-columns:1fr}
+  .pg{padding:12px}
+  .wnav{flex-direction:column}
+  .wnav .btn{flex:none;width:100%}
+  .nav2{flex-direction:column-reverse}
+  .nav2 .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ══════════════════════════════════════════════════════
+   HFACS TAXONOMY  (Shappell & Wiegmann / SKYbrary)
+   4 Levels · 19 Categories
+══════════════════════════════════════════════════════ */
+const HFACS=[
+  {level:1,name:'Unsafe Acts',cls:'lvl1',
+   desc:'Active failures directly linked to the incident or accident',
+   cats:[
+    {g:'Errors',      n:'Skill-Based Errors',
+     d:'Failures in routine, highly-practised tasks — attention slips, memory lapses, technique breakdowns'},
+    {g:'Errors',      n:'Decision Errors',
+     d:'Intentional acts that proceed as planned but the plan is wrong or inappropriate'},
+    {g:'Errors',      n:'Perceptual Errors',
+     d:'Misperception of the environment — spatial disorientation, visual illusions, sensory confusion'},
+    {g:'Violations',  n:'Routine Violations',
+     d:'Habitual, tolerated departures from procedures — "the way we always do it"'},
+    {g:'Violations',  n:'Exceptional Violations',
+     d:'Isolated departures not typical of the individual and not condoned by management'}
+  ]},
+  {level:2,name:'Preconditions for Unsafe Acts',cls:'lvl2',
+   desc:'Latent conditions that create the environment for errors and violations',
+   cats:[
+    {g:'Environmental Factors',   n:'Technological Environment',
+     d:'Equipment/design deficiencies — poor displays, confusing controls, automation failures'},
+    {g:'Environmental Factors',   n:'Physical Environment',
+     d:'Adverse conditions — weather, lighting, noise, temperature extremes, spatial constraints'},
+    {g:'Condition of Operators',  n:'Adverse Mental States',
+     d:'Channelled attention, complacency, distraction, cognitive saturation, situational awareness loss'},
+    {g:'Condition of Operators',  n:'Adverse Physiological States',
+     d:'Medical illness, physical fatigue, hypoxia, substance influence, incapacitation'},
+    {g:'Condition of Operators',  n:'Physical / Mental Limitations',
+     d:'Lack of required physical ability or cognitive bandwidth to perform the task safely'},
+    {g:'Personnel Factors',       n:'Crew Resource Management',
+     d:'Failures in crew coordination, communication, assertiveness, conflict resolution or leadership'},
+    {g:'Personnel Factors',       n:'Personal Readiness',
+     d:'Off-duty behaviour degrading readiness — inadequate rest, self-medicating, pre-duty violations'}
+  ]},
+  {level:3,name:'Unsafe Supervision',cls:'lvl3',
+   desc:'Supervisory failures that allow unsafe conditions to persist',
+   cats:[
+    {g:null,n:'Inadequate Supervision',
+     d:'Failure to provide appropriate guidance, training, oversight or mentoring to personnel'},
+    {g:null,n:'Planned Inappropriate Operations',
+     d:'Tasking personnel beyond their capabilities, exceeding rest limits, accepting excessive risk'},
+    {g:null,n:'Failed to Correct Known Problem',
+     d:'Failure to address documented deficiencies in personnel, equipment, training or safety'},
+    {g:null,n:'Supervisory Violations',
+     d:'Deliberate disregard of regulations or standard procedures at the supervisory level'}
+  ]},
+  {level:4,name:'Organisational Influences',cls:'lvl4',
+   desc:'Strategic and systemic factors shaping the entire organisation',
+   cats:[
+    {g:null,n:'Resource Management',
+     d:'Misallocation of equipment, personnel, budget or time — productivity pressures over safety'},
+    {g:null,n:'Organisational Climate',
+     d:'Dysfunctional culture, flawed command structure, conflicting policies, poor communication'},
+    {g:null,n:'Operational Process',
+     d:'Problematic SOPs, inadequate training programmes, time compression, unsafe operational tempo'}
+  ]}
+];
+
+/* ══ CONSTANTS ══ */
+const BONES=['People','Machine','Method','Material','Measurement','Environment'];
+const SRC=['Internal audit/inspection','External audit/inspection','GCAA audit/inspection',
+           'SAFA inspection','IOSA audit','Safety report','Other'];
+const KEY='ady_rca_v3';
+const MXWY=7;  // max why steps
+
+/* ══ STATE ══ */
+let S={
+  view:'list',records:[],current:null,form:null,
+  bone:'People',bInp:'',fbSel:false,
+  wInp:'',wStep:0,cIdx:0,editing:false,errors:{},
+  confirmDel:false,exporting:false,hfacsOpen:{}
+};
+
+/* ══ UTILS ══ */
+const gId=()=>'RCA-'+Date.now().toString(36).toUpperCase().slice(-6);
+const fmtD=d=>{if(!d)return'—';try{return new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}catch{return d;}};
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const escX=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function loadR(){try{const d=localStorage.getItem(KEY);if(d)S.records=JSON.parse(d);}catch(e){}}
+function saveR(){try{localStorage.setItem(KEY,JSON.stringify(S.records));}catch(e){}}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SESSION & FORM FACTORIES
+   CAUSE KEY: "${bone}:${idx}" — index-based, never collides
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const mkSess=cause=>({cause:cause||null,whys:[],rootCause:'',preventiveAction:'',
+                       owner:'',targetDate:'',hfacsLevel:null,hfacsCategory:null,
+                       hfacsGroup:null,hfacsDesc:null});
+const mkForm=()=>({id:gId(),ref:'',source:'',date:new Date().toISOString().split('T')[0],
+                   description:'',fishbone:Object.fromEntries(BONES.map(b=>[b,[]])),
+                   selectedCauses:[],whySessions:[],type:'fishbone',status:'Draft',
+                   createdAt:new Date().toISOString()});
+const curSess=()=>S.form?.whySessions[S.cIdx];
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FISHBONE SVG  — full redesign
+   Proper Ishikawa fish anatomy, mobile-first
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function fishSVG(fb,active){
+  const R='#E2001A',DR='#B50015',GY='#C8D3DD',TXT='#7A8FA6';
+  const VW=520,VH=280,SY=140; // viewbox & spine y
+
+  /* bone definitions: [name, junction-x on spine, tip-x, tip-y, isTop] */
+  const BD=[
+    ['People',    160, 78,  50, true ],
+    ['Machine',   265, 178, 50, true ],
+    ['Method',    368, 280, 50, true ],
+    ['Material',  188, 100, 230,false],
+    ['Measurement',292,200, 230,false],
+    ['Environment',385,295, 230,false],
+  ];
+
+  let s=`<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg"
+              style="width:100%;display:block;background:#F7F9FC">`;
+
+  /* ── defs ── */
+  s+=`<defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2840"/>
+      <stop offset="100%" stop-color="#B50015"/>
+    </linearGradient>
+    <linearGradient id="tailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C50016"/>
+      <stop offset="100%" stop-color="#960010"/>
+    </linearGradient>
+    <filter id="fsh" x="-15%" y="-25%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#00000022"/>
+    </filter>
+    <filter id="bsh" x="-20%" y="-30%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#E2001A33"/>
+    </filter>
+  </defs>`;
+
+  /* ── subtle dot grid ── */
+  s+=`<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="0.8" fill="#DDE3EA"/>
+    </pattern>
+    <rect width="${VW}" height="${VH}" fill="url(#dots)"/>`.replace('<pattern','<defs><pattern').replace('</defs>','</defs>');
+
+  /* ── spine ── */
+  s+=`<line x1="80" y1="${SY}" x2="415" y2="${SY}"
+           stroke="#CDD8E3" stroke-width="5" stroke-linecap="round"/>`;
+
+  /* ── TAIL FINS (caudal) ── */
+  // Upper lobe
+  s+=`<path d="M 80,${SY} L 58,${SY-30} Q 38,${SY-60} 14,${SY-82}
+               Q 36,${SY-45} 58,${SY-16} Z"
+           fill="url(#tailGrad)" filter="url(#fsh)" opacity=".95"/>`;
+  // Lower lobe
+  s+=`<path d="M 80,${SY} L 58,${SY+30} Q 38,${SY+60} 14,${SY+82}
+               Q 36,${SY+45} 58,${SY+16} Z"
+           fill="url(#tailGrad)" filter="url(#fsh)" opacity=".9"/>`;
+  // Caudal peduncle (narrow neck before tail)
+  s+=`<ellipse cx="82" cy="${SY}" rx="12" ry="15" fill="#CC0018"/>`;
+  // Tail fork line
+  s+=`<line x1="80" y1="${SY}" x2="18" y2="${SY-82}" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>`;
+  s+=`<line x1="80" y1="${SY}" x2="18" y2="${SY+82}" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>`;
+
+  /* ── FISH BODY ── */
+  // Main body shape
+  s+=`<path d="M 415,${SY}
+               C 428,${SY-45} 450,${SY-52} 468,${SY-44}
+               C 486,${SY-34} 496,${SY-17} 498,${SY}
+               C 496,${SY+17} 486,${SY+34} 468,${SY+44}
+               C 450,${SY+52} 428,${SY+45} 415,${SY} Z"
+           fill="url(#bodyGrad)" filter="url(#fsh)"/>`;
+  // Dorsal fin
+  s+=`<path d="M 425,${SY-46} Q 440,${SY-78} 458,${SY-76}
+               Q 468,${SY-64} 466,${SY-47}" fill="${DR}" opacity=".88"/>`;
+  // Ventral/anal fin
+  s+=`<path d="M 430,${SY+44} Q 444,${SY+66} 460,${SY+63}
+               Q 464,${SY+50} 460,${SY+42}" fill="${DR}" opacity=".68"/>`;
+  // Pectoral fin (side fin)
+  s+=`<path d="M 440,${SY+10} Q 455,${SY+30} 462,${SY+35}
+               Q 458,${SY+18} 445,${SY+8} Z" fill="${DR}" opacity=".55"/>`;
+  // Gill arc
+  s+=`<path d="M 438,${SY-34} Q 432,${SY} 438,${SY+34}"
+           stroke="rgba(255,255,255,.28)" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  // Lateral line (fish scale detail)
+  s+=`<path d="M 418,${SY-5} Q 445,${SY-12} 468,${SY-8}"
+           stroke="rgba(255,255,255,.18)" stroke-width="1.2" fill="none"/>`;
+  // Eye — sclera
+  s+=`<circle cx="473" cy="${SY-17}" r="10.5" fill="white" opacity=".95"/>`;
+  // Eye — iris
+  s+=`<circle cx="475" cy="${SY-17}" r="6" fill="#1A1A2E"/>`;
+  // Eye — pupil highlight
+  s+=`<circle cx="477" cy="${SY-19}" r="2" fill="white"/>`;
+  // Mouth
+  s+=`<path d="M 495,${SY-3} Q 501,${SY} 495,${SY+3}"
+           stroke="rgba(255,255,255,.5)" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  // EFFECT label
+  s+=`<text x="454" y="${SY+2}" text-anchor="middle" fill="white"
+           font-size="8" font-weight="800" font-family="Arial,sans-serif"
+           letter-spacing="0.6">EFFECT</text>`;
+
+  /* ── BONES ── */
+  BD.forEach(([nm,jx,tx,ty,top])=>{
+    const act=nm===active;
+    const col=act?R:GY;
+    const lblCol=act?R:TXT;
+    const cs=fb[nm]||[];
+    const n=cs.length;
+    const dx=tx-jx, dy=ty-SY;
+    const len=Math.sqrt(dx*dx+dy*dy);
+    // Unit normal pointing perpendicular (outward from spine center)
+    // For top bones → normal should go right (positive x) so stubs go toward effect
+    // For bottom bones → same
+    const nx= dy/len, ny= -dx/len; // rotate 90° CW
+
+    /* main diagonal bone */
+    s+=`<line x1="${jx}" y1="${SY}" x2="${tx}" y2="${ty}"
+             stroke="${col}" stroke-width="${act?3.2:2}" stroke-linecap="round"
+             ${act?'filter="url(#bsh)"':''}/>`;
+
+    /* cause stubs — horizontal toward spine, up to 5 */
+    const showN=Math.min(n,5);
+    for(let i=0;i<showN;i++){
+      const t=(i+1)/(showN+1);
+      const px=jx+t*dx, py=SY+t*dy;
+      // stub goes horizontally right (toward effect side)
+      const stubL=22;
+      s+=`<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}"
+               x2="${(px+stubL).toFixed(1)}" y2="${py.toFixed(1)}"
+               stroke="${col}" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>`;
+      s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.8" fill="${col}"/>`;
+    }
+    if(n>showN){
+      /* indicator that more causes exist */
+      const px=jx+0.88*dx, py=SY+0.88*dy;
+      s+=`<text x="${(px+4).toFixed(0)}" y="${(py+4).toFixed(0)}"
+               fill="${col}" font-size="8" font-family="Arial" opacity=".8">+${n-showN}</text>`;
+    }
+
+    /* count badge */
+    if(n>0){
+      const bx=jx+0.52*dx, by=SY+0.52*dy;
+      s+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="12" fill="${col}"/>`;
+      s+=`<text x="${bx.toFixed(1)}" y="${(by+4.5).toFixed(1)}" text-anchor="middle"
+               fill="white" font-size="12" font-weight="bold" font-family="Arial">${n}</text>`;
+    }
+
+    /* bone label at tip */
+    const lx=tx, ly=top?ty-9:ty+16;
+    s+=`<text x="${lx}" y="${ly}" text-anchor="middle" fill="${lblCol}"
+             font-size="${act?11.5:10.5}" font-weight="${act?'800':'600'}"
+             font-family="Arial,sans-serif">${nm}</text>`;
+
+    /* tap hit area */
+    const hxMin=Math.min(jx,tx)-18, hyMin=Math.min(SY,ty)-(top?24:2);
+    const hw=Math.abs(dx)+36, hh=Math.abs(dy)+(top?26:26);
+    s+=`<rect x="${hxMin}" y="${hyMin}" width="${hw}" height="${hh}"
+             fill="transparent" data-b="${nm}" class="bh"
+             style="cursor:pointer;pointer-events:all"/>`;
+  });
+
+  return s+`</svg>`;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HFACS PICKER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function hfacsHTML(sIdx){
+  const sess=S.form?.whySessions[sIdx];
+  const selCat=sess?.hfacsCategory,selLv=sess?.hfacsLevel;
+
+  const selBox=selCat?`<div class="hsel-box">
+      <div class="hsel-lbl">✓ HFACS Classification Selected</div>
+      <div class="hsel-name">${esc(selCat)}</div>
+      <div class="hsel-meta">Level ${selLv} · ${esc(HFACS[selLv-1].name)}${sess.hfacsGroup?' · '+esc(sess.hfacsGroup):''}</div>
+    </div>`:'';
+
+  const lvls=HFACS.map(lv=>{
+    const open=S.hfacsOpen[lv.level];
+    const cats=lv.cats.map((cat,ci)=>{
+      const isSel=selCat===cat.n&&selLv===lv.level;
+      return`<div class="hfacs-cat${isSel?' sel':''}" data-lvl="${lv.level}" data-ci="${ci}">
+        ${cat.g?`<div class="hcat-group">${esc(cat.g)}</div>`:''}
+        <div class="hcat-name">${esc(cat.n)}</div>
+        <div class="hcat-desc">${esc(cat.d)}</div>
+      </div>`;
+    }).join('');
+    return`<div class="hfacs-level ${lv.cls}">
+      <div class="hfacs-lvl-hdr" data-hfl="${lv.level}">
+        <span class="hlvl-badge">${lv.level}</span>
+        <div>
+          <div class="hlvl-title">${lv.name}</div>
+          <div class="hlvl-sub">${lv.desc}</div>
+        </div>
+        <span style="margin-left:auto;font-size:15px;opacity:.6">${open?'▲':'▼'}</span>
+      </div>
+      <div style="display:${open?'block':'none'}" class="hfacs-cats">${cats}</div>
+    </div>`;
+  }).join('');
+  return`<div class="hfacs-wrap" id="hfacsPicker">${selBox}${lvls}</div>`;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SHARED HELPERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function hdr(ti,su,back){
+  return`<header class="hdr">
+    <div class="hl">${back?`<button class="hbk" id="hdrBk">← Back</button>`:''}
+      <div><div class="hti">${esc(ti)}</div>${su?`<div class="hsu">${esc(su)}</div>`:''}</div>
+    </div>
+    <div class="logo">
+      <img src="https://airhex.com/images/airline-logos/rectangular/air-arabia.png"
+           alt="Air Arabia ADY"
+           onerror="this.style.display='none';document.getElementById('lfb').style.display='block'">
+      <span id="lfb" class="lgfb" style="display:none">ADY</span>
+    </div>
+  </header>`;
+}
+const bdg=st=>`<span class="bdg ${st==='Complete'?'bco':'bdr'}">${st}</span>`;
+const fld=(l,h,e,hint)=>`<div class="fl"><label>${l}</label>${hint?`<div class="hi">${hint}</div>`:''}`+h+(e?`<div class="fe">${e}</div>`:'')+`</div>`;
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   VIEWS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* — LIST — */
+function vList(){
+  const rs=S.records;
+  const body=!rs.length
+    ?`<div class="empty">
+        <div style="font-size:44px;margin-bottom:12px">🐟</div>
+        <div style="font-weight:800;font-size:17px;margin-bottom:8px">No RCA records yet</div>
+        <div style="color:var(--gy);font-size:14px;margin-bottom:22px">Start a Fishbone + 5 Why Root Cause Analysis</div>
+        <button class="btn br" id="btnNew">+ New RCA</button>
+      </div>`
+    :rs.map(r=>{
+      const total=BONES.reduce((n,b)=>n+(r.fishbone[b]||[]).length,0);
+      const hasH=(r.whySessions||[]).some(s=>s.hfacsCategory);
+      return`<div class="rc" data-id="${r.id}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px">
+          <div style="font-weight:800;font-size:15px">${esc(r.ref||r.id)}</div>${bdg(r.status)}
+        </div>
+        <div style="color:var(--gy);font-size:13px;line-height:1.4;margin-bottom:5px">${esc(r.description)||'—'}</div>
+        <div class="rmeta">
+          <span>📋 ${r.source||'—'}</span><span>📅 ${fmtD(r.date)}</span>
+          <span>🐟 ${total} cause${total!==1?'s':''}</span>
+          <span>${r.type==='fishbone+5why'?'❓ +5 Why':'🐟 Fishbone'}</span>
+          ${hasH?'<span>🔬 HFACS</span>':''}
+        </div>
+      </div>`;
+    }).join('');
+  return hdr('Fishbone + 5 Why RCA','Air Arabia Abu Dhabi · QMS',false)+
+    `<div class="pg">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+        <div><div style="font-size:18px;font-weight:800">RCA Records</div>
+             <div style="font-size:13px;color:var(--gy)">${rs.length} record${rs.length!==1?'s':''}</div></div>
+        <button class="btn br" id="btnNew">+ New RCA</button>
+      </div>${body}
+    </div>`;
+}
+
+/* — DETAILS (Step 1) — */
+function vDetails(){
+  const f=S.form,e=S.errors;
+  return hdr('Problem Statement',S.editing?'Edit Record':'Step 1 of 4',true)+
+    `<div class="pg">
+      <div class="prog-bar"><div class="prog-fill" style="width:25%"></div></div>
+      <div class="cd" style="margin-top:0"><div class="cdh">Finding Details</div><div class="cdb">
+        ${fld('Finding / Audit Reference *',
+          `<input class="inp${e.ref?' er':''}" id="fRef" value="${esc(f.ref)}"
+            placeholder="e.g. AUDIT-2026-042 / NCR-015">`,e.ref)}
+        ${fld('Source *',
+          `<select class="sel${e.src?' er':''}" id="fSrc">
+            <option value="">Select source…</option>
+            ${SRC.map(s=>`<option${f.source===s?' selected':''}>${esc(s)}</option>`).join('')}
+          </select>`,e.src)}
+        ${fld('Date',`<input type="date" class="inp" id="fDt" value="${f.date}">`)}
+        <div class="fl"><label>Problem Statement *</label>
+          <div class="hi">State what went wrong, where, and what evidence supports it</div>
+          <textarea class="ta${e.dsc?' er':''}" id="fDsc" rows="4"
+            placeholder="Describe the nonconformity or problem clearly…">${esc(f.description)}</textarea>
+          ${e.dsc?`<div class="fe">${e.dsc}</div>`:''}
+        </div>
+      </div></div>
+      <div class="navr">
+        ${S.editing
+          ?`<button class="btn bg" id="btnDtSave">✓ Save Changes</button>`
+          :`<button class="btn br" id="btnDtNx">Start Fishbone →</button>`}
+      </div>
+    </div>`;
+}
+
+/* — FISHBONE (Step 2) — */
+function vFishbone(){
+  const f=S.form,ab=S.bone,cs=f.fishbone[ab]||[];
+  const total=BONES.reduce((n,b)=>n+(f.fishbone[b]||[]).length,0);
+  const tabs=BONES.map(b=>{const n=(f.fishbone[b]||[]).length;
+    return`<span class="fbt${b===ab?' ac':''}" data-b="${b}">${b}${n?' ('+n+')':''}</span>`;}).join('');
+  const chips=cs.length
+    ?`<div class="chips">${cs.map((c,i)=>`<span class="chip">${esc(c)}<span class="xb" data-i="${i}">×</span></span>`).join('')}</div>`
+    :`<div style="font-size:12px;color:var(--gy);font-style:italic;margin-bottom:8px">No causes for <strong>${ab}</strong> yet — tap a bone or use tabs above</div>`;
+  return hdr('Fishbone Analysis',`Step 2 of 4 · ${total} cause${total!==1?'s':''} total`,true)+
+    `<div class="pg">
+      <div class="prog-bar"><div class="prog-fill" style="width:50%"></div></div>
+      <div class="ctx" style="margin-top:0">
+        <div class="ctxl">Problem Statement</div><div class="ctxt">${esc(f.description)}</div>
+      </div>
+      <div class="fish-wrap">${fishSVG(f.fishbone,ab)}</div>
+      <div class="cd"><div class="cdh">Causes — <span style="color:var(--r);font-size:12px;text-transform:none;letter-spacing:0;font-weight:700">${ab}</span></div>
+        <div class="cdb">
+          <div style="display:flex;flex-wrap:wrap;gap:4px">${tabs}</div>
+          ${chips}
+          <div class="fir">
+            <input class="inp" id="bInp" placeholder="Type a cause and press Enter…" value="${esc(S.bInp)}">
+            <button class="btn br" id="btnAC">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="nav2">
+        <button class="btn bo" id="btnFbBk">← Back</button>
+        <button class="btn br" id="btnFbNx"${!total?' disabled':''}>Continue →</button>
+      </div>
+    </div>`;
+}
+
+/* — FISHBONE CONTINUE (Step 2b — select for 5 Why) — */
+function vFbCont(){
+  const f=S.form;
+  /* Build flat list: {key: "${bone}:${idx}", bone, idx, cause} */
+  const all=[];
+  BONES.forEach(b=>(f.fishbone[b]||[]).forEach((c,i)=>all.push({key:`${b}:${i}`,b,i,c})));
+  const sel=new Set(f.selectedCauses);
+  const selCount=sel.size;
+
+  const items=all.map(a=>{
+    const checked=sel.has(a.key);
+    return`<label class="cco">
+      <input type="checkbox" class="ccb" data-key="${esc(a.key)}"${checked?' checked':''}>
+      <div><span class="ctag">${a.b}</span><span style="font-size:13px">${esc(a.c)}</span></div>
+    </label>`;
+  }).join('');
+
+  return hdr('Fishbone Complete','Continue with 5 Why?',true)+
+    `<div class="pg">
+      <div class="prog-bar"><div class="prog-fill" style="width:62%"></div></div>
+      <div style="background:var(--wh);border-radius:14px;padding:22px;text-align:center;
+                  border:1.5px solid var(--bd);box-shadow:var(--sh);margin-top:0">
+        <div style="font-size:38px;margin-bottom:10px">✅</div>
+        <div style="font-size:16px;font-weight:800;margin-bottom:8px">Fishbone analysis complete</div>
+        <div style="font-size:13px;color:var(--gy);line-height:1.5;margin-bottom:20px">
+          <strong>${all.length}</strong> contributing cause${all.length!==1?'s':''} identified
+          across ${BONES.filter(b=>f.fishbone[b]?.length).length} categories.<br>
+          Would you like to drill deeper with 5 Why?
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn bo" id="btnSkip">Skip — Go to Conclusion</button>
+          <button class="btn br" id="btnY5W">Yes — Select Causes ↓</button>
+        </div>
+      </div>
+      <div id="csel" style="display:${S.fbSel?'block':'none'};margin-top:14px">
+        <div class="cd" style="margin-top:0">
+          <div class="cdh">
+            Select causes to investigate
+            <button id="btnSAll" style="background:var(--lr);color:var(--r);border:none;
+              border-radius:5px;padding:3px 9px;font-size:11px;font-weight:800;cursor:pointer;
+              font-family:var(--fn)">${selCount===all.length&&all.length>0?'Deselect All':'Select All'}</button>
+          </div>
+          ${items}
+        </div>
+        <div class="navr">
+          <button class="btn br" id="btnSW"${!selCount?' disabled':''}>
+            Start 5 Why (${selCount} cause${selCount!==1?'s':''}) →
+          </button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* — 5 WHY (Step 3) — */
+function vWhyQ(){
+  const f=S.form,sess=curSess(),step=S.wStep,isMulti=f.whySessions.length>1;
+  const atMax=step===MXWY-1;
+  const pct=62+Math.round((step/MXWY)*18);
+  const dots=Array.from({length:MXWY},(_,i)=>
+    `<div class="wd${i<sess.whys.length?' dn':i===step?' ac':''}">${i+1}</div>`).join('');
+  const chain=sess.whys.length
+    ?`<div class="cd"><div class="cdh">Why Chain So Far</div>
+        <div class="cdb" style="gap:6px">
+          ${sess.whys.map((w,i)=>`<div class="wi"><div class="wn">${i+1}</div><div class="wt">${esc(w)}</div></div>`).join('')}
+        </div></div>`:''
+  return hdr(`Why ${step+1}`,
+      isMulti?`Cause ${S.cIdx+1}/${f.whySessions.length} · Step 3 of 4`:'Step 3 of 4 · 5 Why',true)+
+    `<div class="pg">
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="sdots">${dots}
+        <span style="font-size:11px;color:var(--gy);margin-left:auto;font-weight:500">Max ${MXWY} whys</span>
+      </div>
+      <div class="ctx"><div class="ctxl">Problem Statement</div><div class="ctxt">${esc(f.description)}</div></div>
+      ${sess.cause?`<div class="ctx2"><div class="ctx2l">${isMulti?`Cause ${S.cIdx+1} of ${f.whySessions.length}`:'Cause under Investigation'}</div>
+        <div class="ctxt">${esc(sess.cause)}</div></div>`:''}
+      ${chain}
+      <div class="wcard">
+        <div class="wq">Why ${step+1}?</div>
+        <textarea class="ta bta" id="wInp"
+          placeholder="${step===0?'Why does this problem / cause occur?':'Why does that happen?'}">${esc(S.wInp)}</textarea>
+        <div class="wnav">
+          ${!atMax?`<button class="btn br" id="btnWN">Next Why ${step+2} →</button>`:''}
+          <button class="btn bg" id="btnWF">${atMax?'✓ Conclude (max reached)':'✓ Stop &amp; Conclude'}</button>
+        </div>
+      </div>
+      ${step>=1?`<div class="stop-tip">💡 You can stop at any why — root cause doesn't always need 7 steps</div>`:''}
+    </div>`;
+}
+
+/* — CONCLUDE (Step 4 — Root Cause + HFACS) — */
+function vConclude(){
+  const f=S.form,sess=curSess(),e=S.errors;
+  const isMulti=f.whySessions.length>1,isLast=S.cIdx===f.whySessions.length-1;
+  const chain=sess&&sess.whys.length
+    ?sess.whys.map((w,i)=>`<div class="wi"><div class="wn">${i+1}</div><div class="wt">${esc(w)}</div></div>`).join('')
+    :`<div style="font-size:13px;color:var(--gy);font-style:italic">Root cause derived from Fishbone analysis only</div>`;
+  return hdr('Root Cause & Classification',
+      isMulti?`Session ${S.cIdx+1}/${f.whySessions.length} · Step 4 of 4`:'Step 4 of 4 — Conclusion',true)+
+    `<div class="pg">
+      <div class="prog-bar"><div class="prog-fill" style="width:${isLast?100:85}%"></div></div>
+      <div class="ctx" style="margin-top:0"><div class="ctxl">Problem Statement</div><div class="ctxt">${esc(f.description)}</div></div>
+      ${sess?.cause?`<div class="ctx2"><div class="ctx2l">${isMulti?`Cause ${S.cIdx+1} of ${f.whySessions.length}`:'Cause Investigated'}</div>
+        <div class="ctxt">${esc(sess.cause)}</div></div>`:''}
+      <div class="cd" style="margin-top:0">
+        <div class="cdh">Why Chain (${sess?.whys?.length||0} step${sess?.whys?.length!==1?'s':''})</div>
+        <div class="cdb" style="gap:6px">${chain}</div>
+      </div>
+      <div class="cd">
+        <div class="cdh">Root Cause Statement</div>
+        <div class="cdb">
+          ${fld('Root Cause *',
+            `<textarea class="ta${e.rc?' er':''}" id="cRC" rows="3"
+              placeholder="State the identified root cause clearly…">${esc(sess?.rootCause||'')}</textarea>`,
+            e.rc,'The fundamental reason this problem occurred')}
+        </div>
+      </div>
+      <div class="cd">
+        <div class="cdh">HFACS Classification
+          <span style="font-size:10px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--gy)">
+            Human Factors Analysis &amp; Classification System</span>
+        </div>
+        <div class="cdb">
+          <div class="hi" style="font-size:12px">Tap a level to expand it, then tap a category to select. Optional — tap again to deselect.</div>
+          ${hfacsHTML(S.cIdx)}
+        </div>
+      </div>
+      <div class="cd">
+        <div class="cdh">Preventive Action &amp; Responsibility</div>
+        <div class="cdb">
+          <div class="fl"><label>Preventive Action</label>
+            <div class="hi">What will prevent this root cause from recurring?</div>
+            <textarea class="ta" id="cPA" rows="3"
+              placeholder="Describe the preventive action…">${esc(sess?.preventiveAction||'')}</textarea>
+          </div>
+          <div class="g2">
+            ${fld('Responsible Owner',`<input class="inp" id="cOwn" value="${esc(sess?.owner||'')}" placeholder="Name / Department">`)}
+            <div class="fl"><label>Target Date</label>
+              <input type="date" class="inp" id="cDt" value="${sess?.targetDate||''}">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="navr">
+        <button class="btn ${isLast?'bg':'br'}" id="btnConc">
+          ${isLast?'✓ Complete RCA':`Save &amp; Next Cause (${S.cIdx+2}/${f.whySessions.length}) →`}
+        </button>
+      </div>
+    </div>`;
+}
+
+/* — DETAIL VIEW — */
+function vDetail(){
+  const r=S.current;if(!r)return vList();
+  const total=BONES.reduce((n,b)=>n+(r.fishbone[b]||[]).length,0);
+  const fbH=`<div class="cd">
+    <div class="cdh">Fishbone — Contributing Causes (${total})</div>
+    <div class="cdb">${BONES.map(b=>{const cs=r.fishbone[b]||[];return cs.length
+      ?`<div><div style="font-size:11px;font-weight:800;color:var(--r);margin-bottom:4px">${b}</div>
+         ${cs.map(c=>`<div style="font-size:13px;padding:4px 0 4px 12px;border-left:2.5px solid var(--mr);margin-bottom:3px">${esc(c)}</div>`).join('')}</div>`
+      :''}).join('')}
+    </div></div>`;
+  const sessH=(r.whySessions||[]).filter(s=>s.whys.length||s.rootCause).map((sess,i)=>{
+    const lbl=r.whySessions.length>1?` — Cause ${i+1}/${r.whySessions.length}`:'';
+    const meta=sess.owner||sess.targetDate
+      ?`<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:6px;padding-top:6px;border-top:1px solid var(--bg)">
+          ${sess.owner?`<span><strong style="color:var(--gy)">Owner:</strong> ${esc(sess.owner)}</span>`:''}
+          ${sess.targetDate?`<span><strong style="color:var(--gy)">Target:</strong> ${fmtD(sess.targetDate)}</span>`:''}
+        </div>`:''
+    const hfH=sess.hfacsCategory?`<div class="hfbx">
+        <div style="font-size:10px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">HFACS Classification</div>
+        <div style="font-weight:700;font-size:14px">${esc(sess.hfacsCategory)}</div>
+        <div style="font-size:12px;color:var(--gy);margin-top:2px">Level ${sess.hfacsLevel} · ${esc(HFACS[sess.hfacsLevel-1]?.name||'')}${sess.hfacsGroup?' · '+esc(sess.hfacsGroup):''}</div>
+        ${sess.hfacsDesc?`<div style="font-size:11px;color:var(--gy);margin-top:4px;line-height:1.4">${esc(sess.hfacsDesc)}</div>`:''}
+      </div>`:''
+    return`<div class="cd">
+      <div class="cdh">5 Why Analysis${lbl}</div>
+      <div class="cdb" style="gap:7px">
+        ${sess.cause?`<div style="background:var(--lr);border-radius:7px;padding:9px 12px;font-size:13px">
+          <span style="font-size:10px;font-weight:800;color:var(--r);text-transform:uppercase">Cause: </span>${esc(sess.cause)}</div>`:''}
+        <div>${sess.whys.map((w,j)=>`<div class="wi"><div class="wn">${j+1}</div><div class="wt">${esc(w)}</div></div>`).join('')}</div>
+        ${sess.rootCause?`<div class="rcbx"><strong>Root Cause:</strong><br>${esc(sess.rootCause)}</div>`:''}
+        ${hfH}
+        ${sess.preventiveAction?`<div class="pabx"><strong>Preventive Action:</strong><br>${esc(sess.preventiveAction)}</div>`:''}
+        ${meta}
+      </div></div>`;
+  }).join('');
+  const del=S.confirmDel
+    ?`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--bd);margin-top:16px">
+        <span style="font-size:13px;color:#dc2626;font-weight:700">Delete this record permanently?</span>
+        <button class="btn br" id="btnDelY">Delete</button>
+        <button class="btn bo" id="btnDelN">Cancel</button>
+      </div>`
+    :`<div style="padding-top:16px;border-top:1px solid var(--bd);margin-top:16px">
+        <button class="btn bdl" id="btnDel">🗑 Delete Record</button>
+      </div>`;
+  return hdr(r.ref||r.id,`${r.id} · ${fmtD(r.createdAt)}`,true)+
+    `<div class="pg">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+        ${bdg(r.status)}
+        <div style="display:flex;gap:8px">
+          <button class="btn bex" id="btnExp"${S.exporting?' disabled':''}>${S.exporting?'⏳ Exporting…':'⬇ PDF'}</button>
+          <button class="btn br" id="btnEd">✏️ Edit</button>
+        </div>
+      </div>
+      <div class="cd" style="margin-top:0"><div class="cdh">Finding Details</div><div class="cdb">
+        <div class="irow"><div class="ilbl">Reference</div><div class="ival">${esc(r.ref)||'—'}</div></div>
+        <div class="irow"><div class="ilbl">Source</div><div class="ival">${r.source||'—'}</div></div>
+        <div class="irow"><div class="ilbl">Date</div><div class="ival">${fmtD(r.date)}</div></div>
+        <div class="iblk"><div class="ilbl">Problem Statement</div><div class="ival">${esc(r.description)||'—'}</div></div>
+      </div></div>
+      ${fbH}${sessH}${del}
+    </div>`;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RENDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function render(){
+  const v={list:vList,details:vDetails,fishbone:vFishbone,fbcont:vFbCont,
+           whyq:vWhyQ,conclude:vConclude,detail:vDetail};
+  document.getElementById('app').innerHTML=(v[S.view]||vList)();
+  window.scrollTo(0,0);
+  bind();
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   NAVIGATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function goBack(){
+  if(S.view==='whyq'&&S.wStep>0){
+    const prev=curSess().whys[S.wStep-1]||'';
+    curSess().whys.splice(S.wStep-1,1);S.wStep--;S.wInp=prev;render();return;
+  }
+  if(S.view==='conclude'){S.view=S.form.type==='fishbone'?'fbcont':'whyq';render();return;}
+  const m={whyq:'fbcont',fbcont:'fishbone',fishbone:'details',
+           details:S.editing?'detail':'list',detail:'list'};
+  if(S.view==='details'&&S.editing)S.editing=false;
+  S.view=m[S.view]||'list';render();
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   VALIDATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function valDt(){
+  const ref=(document.getElementById('fRef')?.value||'').trim();
+  const src=document.getElementById('fSrc')?.value||'';
+  const dsc=(document.getElementById('fDsc')?.value||'').trim();
+  const e={};
+  if(!ref)e.ref='Reference is required';
+  if(!src)e.src='Source is required';
+  if(!dsc)e.dsc='Problem statement is required';
+  S.errors=e;
+  if(!Object.keys(e).length){
+    S.form.ref=ref;S.form.source=src;
+    S.form.date=document.getElementById('fDt')?.value||S.form.date;
+    S.form.description=dsc;return true;
+  }
+  return false;
+}
+const flash=el=>{if(el){el.classList.add('er');el.focus();setTimeout(()=>{try{el.classList.remove('er');}catch(e){}},1200);}};
+
+function finishRCA(){
+  S.form.status=S.form.whySessions.every(s=>s.rootCause)?'Complete':'Draft';
+  const idx=S.records.findIndex(r=>r.id===S.form.id);
+  if(idx>=0)S.records[idx]=S.form;else S.records.unshift(S.form);
+  saveR();S.current=S.form;S.view='detail';S.confirmDel=false;render();
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CAUSE SELECTION HELPERS
+   Uses index-based keys "${bone}:${idx}" — collision-proof
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function toggleCause(key){
+  const i=S.form.selectedCauses.indexOf(key);
+  if(i>=0)S.form.selectedCauses.splice(i,1);
+  else S.form.selectedCauses.push(key);
+  refreshCauseUI();
+}
+function refreshCauseUI(){
+  const n=S.form.selectedCauses.length;
+  const btn=document.getElementById('btnSW');
+  if(btn){btn.disabled=n===0;btn.textContent=`Start 5 Why (${n} cause${n!==1?'s':''}) →`;}
+  // Sync checkbox visual states
+  document.querySelectorAll('.ccb').forEach(cb=>{
+    cb.checked=S.form.selectedCauses.includes(cb.dataset.key);
+  });
+}
+function causeFromKey(key){
+  /* key = "${bone}:${idx}" */
+  const colon=key.indexOf(':');
+  const bone=key.slice(0,colon);
+  const idx=parseInt(key.slice(colon+1));
+  return S.form.fishbone[bone]?.[idx]||null;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HFACS BINDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function bindHfacs(){
+  document.querySelectorAll('[data-hfl]').forEach(el=>el.addEventListener('click',e=>{
+    e.stopPropagation();
+    const lv=parseInt(el.dataset.hfl);
+    S.hfacsOpen[lv]=!S.hfacsOpen[lv];
+    refreshHfacsPicker();
+  }));
+  document.querySelectorAll('.hfacs-cat').forEach(el=>el.addEventListener('click',e=>{
+    e.stopPropagation();
+    const lv=parseInt(el.dataset.lvl),ci=parseInt(el.dataset.ci);
+    const cat=HFACS[lv-1].cats[ci];
+    const sess=curSess();if(!sess)return;
+    if(sess.hfacsCategory===cat.n&&sess.hfacsLevel===lv){
+      sess.hfacsLevel=null;sess.hfacsCategory=null;sess.hfacsGroup=null;sess.hfacsDesc=null;
+    }else{
+      sess.hfacsLevel=lv;sess.hfacsCategory=cat.n;sess.hfacsGroup=cat.g||null;sess.hfacsDesc=cat.d;
+    }
+    refreshHfacsPicker();
+  }));
+}
+function refreshHfacsPicker(){
+  const p=document.getElementById('hfacsPicker');
+  if(!p)return;
+  const tmp=document.createElement('div');
+  tmp.innerHTML=hfacsHTML(S.cIdx);
+  p.replaceWith(tmp.firstChild);
+  bindHfacs();
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   EVENT BINDING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function bind(){
+  /* back */
+  document.getElementById('hdrBk')?.addEventListener('click',goBack);
+
+  /* new record */
+  document.querySelectorAll('#btnNew').forEach(b=>b.addEventListener('click',()=>{
+    S.form=mkForm();S.bone='People';S.bInp='';S.wInp='';S.wStep=0;
+    S.cIdx=0;S.fbSel=false;S.editing=false;S.errors={};S.hfacsOpen={};S.view='details';render();
+  }));
+
+  /* step 1 */
+  document.getElementById('btnDtNx')?.addEventListener('click',()=>{if(valDt()){S.errors={};S.view='fishbone';render();}else render();});
+  document.getElementById('btnDtSave')?.addEventListener('click',()=>{
+    if(valDt()){
+      const idx=S.records.findIndex(r=>r.id===S.form.id);
+      if(idx>=0){S.records[idx]={...S.records[idx],ref:S.form.ref,source:S.form.source,
+        date:S.form.date,description:S.form.description};saveR();S.current=S.records[idx];}
+      S.editing=false;S.view='detail';render();
+    }else render();
+  });
+
+  /* fishbone tabs & SVG click */
+  document.querySelectorAll('.fbt[data-b]').forEach(el=>el.addEventListener('click',()=>{S.bone=el.dataset.b;S.bInp='';render();}));
+  document.querySelectorAll('.bh').forEach(el=>el.addEventListener('click',()=>{S.bone=el.dataset.b;S.bInp='';render();}));
+
+  /* remove chip — clear selectedCauses since indices shift */
+  document.querySelectorAll('.xb[data-i]').forEach(el=>el.addEventListener('click',e=>{
+    e.stopPropagation();
+    S.form.fishbone[S.bone].splice(parseInt(el.dataset.i),1);
+    S.form.selectedCauses=[];  // ← reset: indices may have shifted
+    render();
+  }));
+
+  /* add cause — clear selectedCauses (new cause changes indices) */
+  document.getElementById('btnAC')?.addEventListener('click',()=>{
+    const v=(document.getElementById('bInp')?.value||'').trim();
+    if(v){S.form.fishbone[S.bone].push(v);S.bInp='';S.form.selectedCauses=[];}
+    else S.bInp=document.getElementById('bInp')?.value||'';
+    render();
+  });
+  document.getElementById('bInp')?.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();document.getElementById('btnAC')?.click();}
+  });
+
+  /* fishbone nav */
+  document.getElementById('btnFbBk')?.addEventListener('click',()=>{S.view='details';render();});
+  document.getElementById('btnFbNx')?.addEventListener('click',()=>{S.fbSel=false;S.view='fbcont';render();});
+
+  /* fbcont */
+  document.getElementById('btnSkip')?.addEventListener('click',()=>{
+    S.form.type='fishbone';S.form.whySessions=[mkSess(null)];S.cIdx=0;S.view='conclude';render();
+  });
+  document.getElementById('btnY5W')?.addEventListener('click',()=>{S.fbSel=true;render();});
+  document.getElementById('btnSAll')?.addEventListener('click',()=>{
+    /* build all possible keys */
+    const all=[];
+    BONES.forEach(b=>(S.form.fishbone[b]||[]).forEach((_,i)=>all.push(`${b}:${i}`)));
+    S.form.selectedCauses= S.form.selectedCauses.length===all.length ? [] : all;
+    render();  // full re-render for checkbox state
+  });
+
+  /* ── CHECKBOX change — uses index-based key ── */
+  document.querySelectorAll('.ccb').forEach(cb=>cb.addEventListener('change',()=>{
+    toggleCause(cb.dataset.key);
+  }));
+
+  /* start 5 why */
+  document.getElementById('btnSW')?.addEventListener('click',()=>{
+    if(!S.form.selectedCauses.length)return;
+    S.form.type='fishbone+5why';
+    /* ← resolve cause TEXT from index key */
+    S.form.whySessions=S.form.selectedCauses
+      .map(key=>mkSess(causeFromKey(key)))
+      .filter(sess=>sess.cause!==null);   // safety: skip any unresolvable keys
+    S.cIdx=0;S.wStep=0;S.wInp='';S.hfacsOpen={};S.view='whyq';render();
+  });
+
+  /* why textarea live */
+  document.getElementById('wInp')?.addEventListener('input',e=>{S.wInp=e.target.value;});
+
+  /* next why */
+  document.getElementById('btnWN')?.addEventListener('click',()=>{
+    const v=(document.getElementById('wInp')?.value||S.wInp||'').trim();
+    if(!v){flash(document.getElementById('wInp'));return;}
+    curSess().whys[S.wStep]=v;S.wInp='';S.wStep++;render();
+  });
+
+  /* finish why */
+  document.getElementById('btnWF')?.addEventListener('click',()=>{
+    const v=(document.getElementById('wInp')?.value||S.wInp||'').trim();
+    if(!v){flash(document.getElementById('wInp'));return;}
+    curSess().whys[S.wStep]=v;S.wInp='';S.errors={};S.hfacsOpen={};S.view='conclude';render();
+  });
+
+  /* conclude save */
+  document.getElementById('btnConc')?.addEventListener('click',()=>{
+    const rc=(document.getElementById('cRC')?.value||'').trim();
+    if(!rc){S.errors={rc:'Root cause statement is required'};render();return;}
+    const sess=curSess();
+    sess.rootCause=rc;
+    sess.preventiveAction=document.getElementById('cPA')?.value||'';
+    sess.owner=document.getElementById('cOwn')?.value||'';
+    sess.targetDate=document.getElementById('cDt')?.value||'';
+    const isLast=S.cIdx===S.form.whySessions.length-1;
+    if(!isLast){S.cIdx++;S.wStep=0;S.wInp='';S.errors={};S.hfacsOpen={};S.view='whyq';render();}
+    else finishRCA();
+  });
+
+  /* detail records */
+  document.querySelectorAll('.rc[data-id]').forEach(el=>el.addEventListener('click',()=>{
+    S.current=S.records.find(r=>r.id===el.dataset.id);S.confirmDel=false;S.view='detail';render();
+  }));
+  document.getElementById('btnExp')?.addEventListener('click',exportPDF);
+  document.getElementById('btnEd')?.addEventListener('click',()=>{
+    S.form=JSON.parse(JSON.stringify(S.current));S.editing=true;S.errors={};S.view='details';render();
+  });
+  document.getElementById('btnDel')?.addEventListener('click',()=>{S.confirmDel=true;render();});
+  document.getElementById('btnDelY')?.addEventListener('click',()=>{
+    S.records=S.records.filter(r=>r.id!==S.current.id);saveR();S.view='list';render();
+  });
+  document.getElementById('btnDelN')?.addEventListener('click',()=>{S.confirmDel=false;render();});
+
+  /* HFACS */
+  bindHfacs();
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PDF EXPORT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+async function exportPDF(){
+  S.exporting=true;render();
+  try{
+    await new Promise((res,rej)=>{
+      if(window.jspdf)return res();
+      const sc=document.createElement('script');
+      sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);
+    });
+    const{jsPDF}=window.jspdf,r=S.current;
+    const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    const W=210,M=18,CW=W-M*2;let y=0;const MAXH=273;
+    const ap=()=>{doc.addPage();doc.setFillColor(226,0,26);doc.rect(0,0,W,14,'F');
+      doc.setTextColor(255,255,255);doc.setFontSize(7);doc.setFont('helvetica','normal');
+      doc.text('AIR ARABIA ABU DHABI  ·  FISHBONE + 5 WHY RCA  (continued)',M,9.5);y=22;};
+    const chk=h=>{if(y+h>MAXH)ap();};
+    /* cover banner */
+    doc.setFillColor(226,0,26);doc.rect(0,0,W,32,'F');
+    doc.setTextColor(255,255,255);doc.setFontSize(7);doc.setFont('helvetica','normal');
+    doc.text('AIR ARABIA ABU DHABI  ·  QUALITY MANAGEMENT SYSTEM  ·  ROOT CAUSE ANALYSIS',M,10);
+    doc.setFontSize(15);doc.setFont('helvetica','bold');doc.text('Fishbone + 5 Why Root Cause Analysis',M,21);
+    doc.setFontSize(8);doc.setFont('helvetica','normal');
+    doc.text(`${r.id}  ·  Generated ${fmtD(new Date().toISOString())}`,M,28);y=42;
+    /* helpers */
+    const sh=t=>{chk(10);doc.setFillColor(255,235,238);doc.rect(M,y,CW,7,'F');
+      doc.setDrawColor(226,0,26);doc.rect(M,y,CW,7,'S');
+      doc.setTextColor(180,0,20);doc.setFontSize(7.5);doc.setFont('helvetica','bold');
+      doc.text(t.toUpperCase(),M+3,y+4.8);y+=7;};
+    const tr=(l,v,h=8)=>{chk(h);
+      doc.setFillColor(248,248,248);doc.rect(M,y,44,h,'F');
+      doc.setFillColor(255,255,255);doc.rect(M+44,y,CW-44,h,'F');
+      doc.setDrawColor(218,218,218);doc.rect(M,y,44,h,'S');doc.rect(M+44,y,CW-44,h,'S');
+      doc.setTextColor(110,110,110);doc.setFontSize(8);doc.setFont('helvetica','bold');doc.text(l,M+3,y+h/2+1.5);
+      doc.setTextColor(30,30,30);doc.setFont('helvetica','normal');doc.text(String(v||'—').slice(0,65),M+47,y+h/2+1.5);y+=h;};
+    const tbr=(l,v)=>{const ls=doc.splitTextToSize(String(v||'—'),CW-48),h=Math.max(9,ls.length*5.5+4);chk(h);
+      doc.setFillColor(248,248,248);doc.rect(M,y,44,h,'F');doc.setFillColor(255,255,255);doc.rect(M+44,y,CW-44,h,'F');
+      doc.setDrawColor(218,218,218);doc.rect(M,y,44,h,'S');doc.rect(M+44,y,CW-44,h,'S');
+      doc.setTextColor(110,110,110);doc.setFontSize(8);doc.setFont('helvetica','bold');doc.text(l,M+3,y+7);
+      doc.setTextColor(30,30,30);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(ls,M+47,y+6.5);y+=h;};
+    const cbox=(lbl,txt,bgR,bgG,bgB,boR,boG,boB)=>{
+      const ls=doc.splitTextToSize(txt||'—',CW-8),h=Math.max(14,ls.length*5.5+9);chk(h+3);
+      doc.setFillColor(bgR,bgG,bgB);doc.rect(M,y,CW,h,'F');
+      doc.setDrawColor(boR,boG,boB);doc.rect(M,y,CW,h,'S');
+      doc.setTextColor(110,110,110);doc.setFontSize(8);doc.setFont('helvetica','bold');doc.text(lbl,M+4,y+5.5);
+      doc.setTextColor(30,30,30);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(ls,M+4,y+11);y+=h+3;};
+    sh('Finding Details');tr('Reference',r.ref);tr('Source',r.source);tr('Date',fmtD(r.date));tbr('Problem Statement',r.description);y+=4;
+    sh('Fishbone — Contributing Causes');
+    BONES.forEach(b=>{const cs=r.fishbone[b]||[];if(cs.length)tbr(b,cs.join('; '));});y+=4;
+    (r.whySessions||[]).forEach((sess,si)=>{
+      if(!sess.whys.length&&!sess.rootCause)return;
+      const lbl=r.whySessions.length>1?`5 Why — Cause ${si+1}/${r.whySessions.length}`:'5 Why Analysis';
+      chk(12);sh(lbl);
+      if(sess.cause)tbr('Cause',sess.cause);
+      sess.whys.forEach((w,i)=>{
+        const ls=doc.splitTextToSize(w,CW-20),h=Math.max(9,ls.length*5.5+4);chk(h+3);
+        doc.setFillColor(226,0,26);doc.circle(M+5,y+h/2,4,'F');
+        doc.setTextColor(255,255,255);doc.setFontSize(8);doc.setFont('helvetica','bold');
+        doc.text(String(i+1),i<9?M+3.6:M+2.5,y+h/2+1.5);
+        doc.setFillColor(255,255,255);doc.rect(M+12,y,CW-12,h,'F');
+        doc.setDrawColor(218,218,218);doc.rect(M+12,y,CW-12,h,'S');
+        doc.setTextColor(30,30,30);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(ls,M+16,y+6.5);y+=h+2;
+      });
+      y+=2;
+      if(sess.rootCause)cbox('ROOT CAUSE:',sess.rootCause,255,249,196,252,211,77);
+      if(sess.hfacsCategory){
+        const ht=`Level ${sess.hfacsLevel} · ${HFACS[sess.hfacsLevel-1]?.name||''}${sess.hfacsGroup?' · '+sess.hfacsGroup:''}: ${sess.hfacsCategory}`;
+        cbox('HFACS CLASSIFICATION:',ht,254,226,226,252,165,165);
+      }
+      if(sess.preventiveAction)cbox('PREVENTIVE ACTION:',sess.preventiveAction,240,253,244,134,239,172);
+      if(sess.owner||sess.targetDate){chk(18);if(sess.owner)tr('Owner',sess.owner);if(sess.targetDate)tr('Target Date',fmtD(sess.targetDate));}
+      y+=5;
+    });
+    /* footer */
+    const lp=doc.internal.getNumberOfPages();doc.setPage(lp);
+    doc.setFillColor(226,0,26);doc.rect(0,284,W,13,'F');
+    doc.setTextColor(255,255,255);doc.setFontSize(7.5);doc.setFont('helvetica','normal');
+    doc.text('Air Arabia Abu Dhabi  ·  Quality Management System  ·  GCAA CAR AIR OPS Issue 03',M,291.5);
+    doc.setFont('helvetica','bold');doc.text(`Status: ${r.status}`,W-M,291.5,{align:'right'});
+    doc.save(`ADY-RCA-${(r.ref||r.id).replace(/[^a-zA-Z0-9\-]/g,'_')}-${new Date().toISOString().split('T')[0]}.pdf`);
+  }catch(err){console.error(err);alert('PDF export failed. Please check your connection and try again.');}
+  S.exporting=false;render();
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   INIT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+loadR();render();
+</script>
+</body>
+</html>
